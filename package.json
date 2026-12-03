@@ -1,110 +1,56 @@
 {
-  "name": "zorya-launcher",
-  "version": "0.1.1",
-  "description": "Zorya Launcher — a fork focused on Horizon (Minecraft 26.3 in Rust), instances, mods and resource packs",
-  "author": "Zorya Launcher",
-  "main": "electron/main.js",
+  "name": "millida-launcher",
   "private": true,
+  "version": "2.11.0",
+  "license": "GPL-3.0-only",
+  "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n VITE,ELECTRON -c blue,green \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
-    "build:renderer": "vite build",
-    "build:agent": "powershell -ExecutionPolicy Bypass -File zorya-agent/build.ps1",
-    "start": "electron .",
-    "dist": "npm run build:renderer && electron-builder"
-  },
-  "devDependencies": {
-    "@fontsource/manrope": "^5.3.0",
-    "@fontsource/unbounded": "^5.3.0",
-    "@vitejs/plugin-react": "^4.7.0",
-    "concurrently": "^9.1.2",
-    "cross-env": "^7.0.3",
-    "dompurify": "^3.4.16",
-    "electron": "^44.11.3",
-    "electron-builder": "^26.18.0",
-    "marked": "^18.0.14",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "skinview-utils": "^0.7.1",
-    "skinview3d": "^3.4.2",
-    "three": "^0.156.1",
-    "vite": "^7.3.8",
-    "wait-on": "^8.0.1"
-  },
-  "dependencies": {
-    "adm-zip": "^0.6.1",
-    "electron-store": "^8.2.0"
-  },
-  "build": {
-    "appId": "com.zorya.launcher",
-    "extraMetadata": {
-      "version": "0.1.7"
-    },
-    "productName": "Zorya Launcher",
-    "copyright": "Zorya Launcher",
-    "directories": {
-      "output": "release",
-      "buildResources": "build"
-    },
-    "files": [
-      "dist/**",
-      "electron/**",
-      "build/**",
-      "!build/tools/**",
-      "!build/agent/**"
-    ],
-    "extraResources": [
-      {
-        "from": "build/tools",
-        "to": "tools",
-        "filter": [
-          "rcedit-x64.exe",
-          "icon.ico"
-        ]
-      },
-      {
-        "from": "build/agent",
-        "to": "agent",
-        "filter": [
-          "zorya-agent.jar",
-          "zorya-core.jar"
-        ]
-      }
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "build/icon.ico",
-      "artifactName": "Zorya-Launcher-Setup-${version}.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Zorya Launcher",
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico",
-      "installerHeaderIcon": "build/icon.ico"
-    },
-    "electronFuses": {
-      "runAsNode": false,
-      "enableNodeOptionsEnvironmentVariable": false,
-      "enableNodeCliInspectArguments": false,
-      "enableEmbeddedAsarIntegrityValidation": true,
-      "onlyLoadAppFromAsar": true
-    },
-    "electronLanguages": [
-      "ru",
-      "en-US"
-    ]
+    "dev": "vite",
+    "build:web": "tsc && vite build && bun scripts/check-frontend-gate.mjs && bun scripts/check-startup-budget.mjs",
+    "build:web:release": "vite build && bun scripts/check-frontend-gate.mjs && bun scripts/check-startup-budget.mjs",
+    "check:budget": "bun scripts/check-startup-budget.mjs",
+    "typecheck": "tsc",
+    "test": "bun scripts/test.mjs",
+    "lint": "tsc",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "build:release": "tauri build --config src-tauri/tauri.release.conf.json",
+    "build:fast": "bun scripts/build.mjs fast",
+    "build:fast:bundle": "bun scripts/build.mjs fast-bundle",
+    "build:timings": "bun scripts/build.mjs fast --timings",
+    "build:why": "bun scripts/build.mjs fast --why"
   },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "^11.0.8"
+    "postcss": "^8.5.25",
+    "source-map-js": "^1.2.2",
+    "nanoid": "^3.3.18",
+    "three": "0.182.0"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@tauri-apps/api": "2.11.1",
+    "@tauri-apps/plugin-clipboard-manager": "2.3.2",
+    "@tauri-apps/plugin-deep-link": "2.4.9",
+    "@tauri-apps/plugin-process": "2.3.1",
+    "@tauri-apps/plugin-updater": "2.11.0",
+    "centrifuge": "^5.7.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "skin3d": "0.1.3",
+    "skinview-utils": "0.7.1",
+    "three": "0.182.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1111.0",
+    "@tauri-apps/cli": "^2",
+    "@types/bun": "^1.3.14",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@types/three": "0.182.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "postcss": "^8.5.25",
+    "typescript": "^5.9.3",
+    "vite": "~8.1.6"
   }
 }

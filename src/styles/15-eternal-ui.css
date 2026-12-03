@@ -1,0 +1,259 @@
+/* Zorya Launcher - the classic Eternal look, laid over the Millida shell.
+   Dark glass panels, compact icon rail, green/rose accents and a purple glow. */
+:root {
+  --m-bg:#070b12;
+  --m-surface:#101922;
+  --m-surface-2:#16232f;
+  --m-raised:#14202a;
+  --m-inset:#080d14;
+  --m-border:rgba(214,255,220,.14);
+  --m-border-strong:rgba(214,255,220,.32);
+  --m-fg:#eef7f0;
+  --m-fg-muted:rgba(238,247,240,.84);
+  --m-fg-subtle:rgba(238,247,240,.70);
+  --m-fg-faint:rgba(238,247,240,.52);
+  --m-accent:#84eb96;
+  --m-accent-hover:#a5f5b3;
+  --m-accent-fg:#08130c;
+  --m-accent-rgb:132,235,150;
+  --m-grad:linear-gradient(135deg, #84eb96 0%, #d6ffdc 100%);
+  --m-accent-soft:rgba(132,235,150,.15);
+  --m-accent-glow:0 6px 20px rgba(132,235,150,.32);
+  --m-success:#84eb96;
+  --m-success-soft:rgba(132,235,150,.15);
+  --m-shadow-md:0 10px 28px -10px rgba(0,0,0,.65);
+  --m-shadow-lg:0 22px 48px -16px rgba(0,0,0,.8);
+  --deep-rgb:139,124,246;
+}
+
+html,body{background:#070b12 !important}
+
+/* Eternal background scene */
+.window{isolation:isolate;background:transparent !important}
+.window::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(48% 42% at 18% 6%,rgba(132,235,150,.22),transparent 70%),
+    radial-gradient(46% 40% at 84% 90%,rgba(var(--deep-rgb),.22),transparent 72%),
+    radial-gradient(38% 34% at 76% 10%,rgba(214,255,220,.07),transparent 70%),
+    linear-gradient(150deg,#0b1418 0%,#070b12 55%,#0a0716 100%);
+}
+
+/* Titlebar: glass strip, centered brand */
+.titlebar{
+  background:rgba(10,18,26,.80) !important;
+  border-bottom:1px solid rgba(214,255,220,.14) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(22px) saturate(140%);
+}
+.tb-name{font-family:var(--m-font-brand);font-weight:700;letter-spacing:.05em;color:#eaf6ee}
+.tb-mark{box-shadow:var(--m-accent-glow)}
+.tb-btn:hover{background:rgba(132,235,150,.16) !important}
+
+/* Compact vertical icon rail, like Eternal */
+.sidebar{
+  width:76px !important;flex-shrink:0;
+  padding:12px 9px !important;gap:8px !important;
+  background:rgba(12,20,28,.76) !important;
+  border:1px solid rgba(214,255,220,.16) !important;
+  border-radius:18px !important;
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 14px 34px -18px rgba(0,0,0,.8);
+}
+.sidebar .nav-label,.sidebar .side-cap,.sidebar .acc-meta,.sidebar .quick-meta,
+.sidebar .side-collapse,.sidebar .dl-card{display:none !important}
+.sidebar .nav-group{width:100%;align-items:center}
+.sidebar .nav-item{
+  justify-content:center !important;padding:0 !important;
+  width:56px !important;height:52px !important;margin:0 auto;border-radius:14px !important;
+  font-size:0;transition:background .18s ease,color .18s ease,transform .12s ease,box-shadow .18s ease;
+}
+.sidebar .nav-item svg{width:21px;height:21px}
+.sidebar .nav-item:hover{background:rgba(214,255,220,.10) !important;color:var(--m-fg) !important;transform:translateY(-1px)}
+.sidebar .nav-item.active{
+  background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;color:#0b1a10 !important;
+  box-shadow:0 6px 18px rgba(132,235,150,.34);
+}
+.sidebar .nav-item.active svg{color:#0b1a10 !important}
+.sidebar .nav-count,.sidebar .nav-badge{
+  position:absolute;top:1px;right:1px;margin:0;min-width:17px;height:17px;padding:0 4px;font-size:10px;
+}
+.sidebar .account,.sidebar .quick-open{justify-content:center !important;padding:6px 0 !important;margin:0 auto !important;gap:0 !important}
+.sidebar .account .ava,.sidebar .account canvas{width:42px;height:42px;border-radius:12px}
+.sidebar .quick-row{justify-content:center !important}
+.sidebar .side-sep{margin:6px 10px;background:rgba(214,255,220,.16)}
+.sidebar [data-tip]{position:relative}
+.sidebar [data-tip]:hover::after{
+  content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);
+  background:#16232f;color:#eef7f0;border:1px solid rgba(214,255,220,.3);border-radius:8px;
+  padding:6px 10px;font-size:12px;font-weight:600;white-space:nowrap;z-index:80;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none;
+}
+
+/* Glass cards and panels */
+.content{padding:14px 12px 14px 8px !important}
+.card,.panel,.surface,.modal,.cl-panel,.s2-card{
+  background:rgba(16,25,34,.86) !important;
+  border:1px solid rgba(214,255,220,.14) !important;
+  border-radius:14px !important;
+  box-shadow:var(--m-shadow-md) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+  transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.card.hoverable:hover{border-color:rgba(214,255,220,.34) !important;transform:translateY(-2px)}
+
+/* Buttons */
+.btn{border-radius:11px !important;letter-spacing:.01em;transition:all .16s ease !important}
+.btn.primary,.btn.lg.primary,.btn.btn-primary{
+  background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;color:#08130c !important;
+  box-shadow:0 6px 18px rgba(132,235,150,.3);font-weight:700 !important;
+}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 8px 24px rgba(132,235,150,.42)}
+.btn.secondary{background:rgba(22,35,47,.9) !important;border:1px solid rgba(214,255,220,.22) !important}
+.btn.secondary:hover{border-color:rgba(214,255,220,.42) !important}
+.btn.ghost:hover{background:rgba(132,235,150,.12) !important}
+
+/* Play / home hero */
+.lobby-mode-card,.playhub-card{
+  background:linear-gradient(135deg,rgba(22,35,47,.94),rgba(10,18,26,.94)) !important;
+  border:1px solid rgba(214,255,220,.2) !important;border-radius:16px !important;
+}
+.lobby-mode-lab,.lobby-mode-change{color:var(--m-accent) !important}
+#playBtn.btn.lg,.btn.lg.play{
+  background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;color:#08130c !important;
+  font-weight:700 !important;min-width:180px;box-shadow:var(--m-accent-glow);
+}
+
+/* Inputs, selects and scrollbars */
+input,select,textarea{
+  color:var(--m-fg) !important;border-color:rgba(214,255,220,.2) !important;
+  background:rgba(8,13,20,.7) !important;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--m-accent) !important;outline:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(214,255,220,.28) !important;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(214,255,220,.46) !important}
+::selection{background:rgba(132,235,150,.34);color:#fff}
+a{color:var(--m-accent) !important}
+
+/* Zorya: never show a shop control, even if a stale surface renders it. */
+[data-track*="shop"], [data-track^="buy"], [data-track^="plus_"],
+[data-track^="premium_"], [data-track="top_up"], [data-track="plus_subscribe"],
+[data-track="pack_key_buy"], [data-tip="Магазин"] { display:none !important; }
+
+/* Zorya: no friends surfaces or invite promos. */
+.lobby-rec.is-invite, [data-id="invite"], [data-section="friends"],
+[data-track*="friend"], [data-track*="invite"], [data-track="top_add"] { display:none !important; }
+
+/* Eternal palette, taken from the old launcher (zorya-theme.css). */
+:root{
+  --m-bg:#070b12;--m-surface:#141c24;--m-surface-2:#1b2530;--m-raised:#18222b;
+  --m-accent:#84eb96;--m-accent-hover:#a5f5b3;--m-accent-rgb:132,235,150;
+  --m-grad:linear-gradient(135deg, #84eb96 0%, #d6ffdc 100%);
+  --m-border:rgba(214,255,220,.18);--m-border-strong:rgba(214,255,220,.36);
+  --m-fg:#f3f7f4;--m-fg-muted:rgba(243,247,244,.86);--m-fg-subtle:rgba(243,247,244,.72);
+}
+.sidebar{background:linear-gradient(180deg,rgba(14,22,30,.92),rgba(8,13,20,.92)) !important}
+.sidebar .nav-item.active{box-shadow:0 6px 20px rgba(132,235,150,.4)}
+.titlebar .tb-name{letter-spacing:.06em}
+.card,.panel,.s2-card{border-radius:12px !important}
+
+/* Login: readable text and an obvious offline entry. */
+#scr-login .login-form.lg2-card { background:#101a24 !important; border:1px solid rgba(214,255,220,.45) !important; box-shadow:0 24px 70px rgba(0,0,0,.65) !important; }
+#scr-login .login-form.lg2-card h1,
+#scr-login .login-form.lg2-card .sub,
+#scr-login .login-form .trust,
+#scr-login .login-reg,
+#scr-login .login-form.lg2-card p { color:#f5f9f6 !important; opacity:1 !important; }
+#scr-login .btn.lg2-main { background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important; color:#08130c !important; font-weight:700 !important; }
+#scr-login .btn.lg2-offline { background:rgba(132,235,150,.18) !important; border:1px solid rgba(214,255,220,.65) !important; color:#f5f9f6 !important; }
+
+#scr-login .btn.lg2-site { background:rgba(132,235,150,.14) !important; border:1px solid rgba(132,235,150,.6) !important; color:#f5f9f6 !important; }
+
+/* Cleaner login card: calmer, larger, centered. */
+#scr-login .login-wrap.lg2-wrap { width:min(520px,90vw) !important; margin-left:6vw !important; }
+#scr-login .login-form.lg2-card {
+  padding:38px 36px 34px !important; border-radius:18px !important;
+  background:linear-gradient(160deg,rgba(16,26,36,.97),rgba(8,13,20,.98)) !important;
+  border:1px solid rgba(214,255,220,.28) !important;
+  box-shadow:0 30px 80px rgba(0,0,0,.7) !important;
+}
+#scr-login .login-logo img { width:64px !important; height:64px !important; }
+#scr-login .login-form h1 { font-size:30px !important; margin:18px 0 8px !important; letter-spacing:.01em; }
+#scr-login .login-form .sub { font-size:14px !important; margin-bottom:26px !important; }
+#scr-login .btn.lg2-main {
+  width:100% !important; height:54px !important; font-size:16px !important;
+  border-radius:12px !important; letter-spacing:.02em;
+  background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;
+  color:#08130c !important; font-weight:700 !important;
+}
+#scr-login .login-form .trust { margin-top:22px !important; }
+
+/* Liquid glass login card and a solid green button. */
+#scr-login .login-form.lg2-card {
+  clip-path:none !important; border-radius:20px !important;
+  background:linear-gradient(160deg,rgba(30,48,60,.72),rgba(10,18,26,.86)) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(150%); backdrop-filter:blur(26px) saturate(150%);
+  border:1px solid rgba(214,255,220,.35) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 28px 70px rgba(0,0,0,.65) !important;
+}
+#scr-login .btn.lg2-main {
+  background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;
+  border:1px solid #d6ffdc !important; color:#08130c !important;
+  box-shadow:0 0 0 3px rgba(132,235,150,.22), 0 10px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.45) !important;
+  opacity:1 !important;
+}
+#scr-login .btn.lg2-main:hover { filter:brightness(1.08); transform:translateY(-1px); }
+
+#scr-login .btn.lg2-main {
+  background-color:#84eb96 !important;
+  background-image:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;
+  opacity:1 !important; color:#08130c !important;
+}
+
+.zorya-modal-backdrop{position:fixed;inset:0;z-index:50000;display:grid;place-items:center;background:rgba(4,8,13,.66);backdrop-filter:blur(6px)}
+.zorya-modal{width:min(420px,90vw);padding:30px 30px 26px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(30,48,60,.88),rgba(10,18,26,.94));
+  border:1px solid rgba(214,255,220,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.75);
+  color:#f5f9f6;text-align:center}
+.zorya-modal-icon{margin-bottom:10px}
+.zorya-modal h2{margin:0 0 8px;font-size:22px;font-weight:700}
+.zorya-modal p{margin:0 0 18px;font-size:13px;color:rgba(245,249,246,.75)}
+.zorya-input{width:100%;height:46px;padding:0 14px;border-radius:11px;font-size:15px;
+  background:rgba(6,12,18,.72) !important;border:1px solid rgba(214,255,220,.4) !important;color:#f5f9f6 !important;outline:none}
+.zorya-input:focus{border-color:#d6ffdc !important;box-shadow:0 0 0 3px rgba(132,235,150,.22)}
+.zorya-modal-hint{display:block;margin:8px 0 20px;font-size:11px;color:rgba(245,249,246,.55)}
+.zorya-modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.zorya-modal-actions .btn{min-width:110px;height:42px;border-radius:10px}
+.zorya-modal-actions .btn.primary{background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;color:#08130c !important;font-weight:700;border:0 !important}
+
+/* Clickable, brighter liquid-glass controls on the home screen. */
+button:not([disabled]) { cursor:pointer !important; }
+.lobby-mode, .lobby-mode-card, .hero-play, .play-hero, .cl-play {
+  background:linear-gradient(135deg,rgba(34,55,47,.86),rgba(16,26,34,.92)) !important;
+  border:1px solid rgba(214,255,220,.42) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.4) !important;
+  color:#f5f9f6 !important;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease !important;
+}
+.lobby-mode:hover, .lobby-mode-card:hover, .hero-play:hover, .cl-play:hover {
+  border-color:#d6ffdc !important;
+  background:linear-gradient(135deg,rgba(48,86,64,.94),rgba(22,42,34,.96)) !important;
+  transform:translateY(-2px) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 34px rgba(132,235,150,.24) !important;
+}
+.lobby-mode b, .lobby-mode-lab, .play-what { color:#f5f9f6 !important; }
+#playBtn, .btn.lg.play, .btn.lg.primary {
+  background:linear-gradient(135deg,#84eb96 0%,#d6ffdc 100%) !important;
+  color:#08130c !important; font-weight:800 !important;
+  border:1px solid #d6ffdc !important;
+  box-shadow:0 0 0 3px rgba(132,235,150,.22),0 12px 30px rgba(132,235,150,.35),inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+#playBtn:hover, .btn.lg.play:hover { filter:brightness(1.08) !important; transform:translateY(-2px) !important; }
+.btn { color:#f5f9f6 !important; border:1px solid rgba(214,255,220,.28) !important; }
+.btn:hover:not([disabled]) { border-color:#d6ffdc !important; background:rgba(132,235,150,.16) !important; }
+.btn[disabled], .btn.disabled { opacity:.5 !important; cursor:not-allowed !important; }
+.hero-num, .play-what { opacity:1 !important; }
