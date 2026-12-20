@@ -4,7 +4,7 @@ A Windows launcher for Minecraft focused on **Horizon (Minecraft Java 26.3 rewri
 
 ![Zorya Launcher home screen](docs/zorya-home.png)
 
-Download the installer from the [releases page](https://github.com/romamakovij7-cmyk/zorya-launcher/releases/latest) or from [zorya-launcher.com/launcher](https://romamakovij7-cmyk.github.io/zorya-launcher/launcher.html).
+Download the installer from the [releases page](https://github.com/romamakovij7-cmyk/zorya-launcher/releases/latest) or from [the Zorya site](https://romamakovij7-cmyk.github.io/zorya-launcher/launcher.html).
 
 Zorya Launcher is an unofficial, open-source (MIT) project. It is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.
 
