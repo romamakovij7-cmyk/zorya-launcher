@@ -31,7 +31,8 @@
       'Відкриється сторінка актуального релізу.': 'The latest release page will open.', 'Твій Minecraft — твоя пригода.': 'Your Minecraft, your adventure.',
       'Головний екран Zorya Launcher з персонажем Minecraft і збіркою модів': 'Zorya Launcher library with your modpacks', 'Інтерфейс Zorya Launcher': 'Zorya Launcher modpack library', 'Твоя бібліотека збірок Zorya Launcher': 'Your Zorya Launcher library', 'Бібліотека збірок у Zorya Launcher': 'Modpack library in Zorya Launcher',
       'Minecraft у лісі з шейдерами': 'Minecraft forest with shaders', 'Барвистий світ Minecraft': 'Colorful Minecraft world',
-      'Головний екран Zorya Launcher': 'Zorya Launcher modpack library', 'Zorya Launcher — на початок': 'Zorya Launcher — home', 'Відкрити меню': 'Open menu', 'Закрити меню': 'Close menu', 'Головна навігація': 'Main navigation'
+      'Головний екран Zorya Launcher': 'Zorya Launcher modpack library', 'Zorya Launcher — на початок': 'Zorya Launcher — home', 'Відкрити меню': 'Open menu', 'Закрити меню': 'Close menu', 'Головна навігація': 'Main navigation',
+      'Лаунчер такий крутий, що йому не потрібна гарна обгортка.': 'This launcher is so cool it does not need a fancy wrapper.', 'Та чи треба?': 'But maybe it does?', 'Треба': 'Let’s do it', 'Windows 10/11, 64 біти.': 'Windows 10/11, 64-bit.', 'Вступ до Zorya Launcher': 'Welcome to Zorya Launcher'
     },
     ru: {
       'Лаунчер': 'Лаунчер', 'Можливості': 'Возможности', 'Каталог': 'Каталог', 'Завантажити': 'Скачать',
@@ -59,7 +60,8 @@
       'Відкриється сторінка актуального релізу.': 'Откроется страница актуального релиза.', 'Твій Minecraft — твоя пригода.': 'Твой Minecraft — твоё приключение.',
       'Головний екран Zorya Launcher з персонажем Minecraft і збіркою модів': 'Библиотека сборок Zorya Launcher', 'Інтерфейс Zorya Launcher': 'Библиотека сборок Zorya Launcher', 'Твоя бібліотека збірок Zorya Launcher': 'Твоя библиотека Zorya Launcher', 'Бібліотека збірок у Zorya Launcher': 'Библиотека сборок в Zorya Launcher',
       'Minecraft у лісі з шейдерами': 'Minecraft в лесу с шейдерами', 'Барвистий світ Minecraft': 'Красочный мир Minecraft',
-      'Головний екран Zorya Launcher': 'Библиотека сборок Zorya Launcher', 'Zorya Launcher — на початок': 'Zorya Launcher — наверх', 'Відкрити меню': 'Открыть меню', 'Закрити меню': 'Закрыть меню', 'Головна навігація': 'Главная навигация'
+      'Головний екран Zorya Launcher': 'Библиотека сборок Zorya Launcher', 'Zorya Launcher — на початок': 'Zorya Launcher — наверх', 'Відкрити меню': 'Открыть меню', 'Закрити меню': 'Закрыть меню', 'Головна навігація': 'Главная навигация',
+      'Лаунчер такий крутий, що йому не потрібна гарна обгортка.': 'Лаунчер такой крутой, что ему не нужна красивая обёртка.', 'Та чи треба?': 'Но разве не нужна?', 'Треба': 'Давай', 'Windows 10/11, 64 біти.': 'Windows 10/11, 64 бита.', 'Вступ до Zorya Launcher': 'Добро пожаловать в Zorya Launcher'
     }
   };
 
@@ -96,6 +98,48 @@
   for (const image of document.querySelectorAll('img[alt]')) {
     const alt = image.getAttribute('alt');
     if (translations[alt]) image.setAttribute('alt', translations[alt]);
+  }
+
+  const intro = document.querySelector('#lnIntro');
+  if (intro) {
+    const finishIntro = download => {
+      intro.remove();
+      document.documentElement.classList.remove('ln-intro');
+      document.documentElement.style.removeProperty('--ir');
+      document.documentElement.style.removeProperty('--icx');
+      document.documentElement.style.removeProperty('--icy');
+      if (download) location.hash = 'download';
+    };
+    const beginIntro = (button, download) => {
+      if (intro.classList.contains('is-go') || intro.classList.contains('is-fade')) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rect = button.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      document.documentElement.style.setProperty('--icx', `${cx}px`);
+      document.documentElement.style.setProperty('--icy', `${cy}px`);
+      if (reduced) {
+        intro.classList.add('is-fade');
+        setTimeout(() => finishIntro(download), 350);
+        return;
+      }
+      intro.classList.add('is-go');
+      setTimeout(() => {
+        const duration = 1100;
+        const maxRadius = Math.hypot(window.innerWidth, window.innerHeight) + 80;
+        const started = performance.now();
+        const animateHole = now => {
+          const progress = Math.min(1, (now - started) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          document.documentElement.style.setProperty('--ir', `${Math.ceil(maxRadius * eased)}px`);
+          if (progress < 1) requestAnimationFrame(animateHole);
+          else finishIntro(download);
+        };
+        requestAnimationFrame(animateHole);
+      }, 480);
+    };
+    document.querySelector('#lnPlainYes')?.addEventListener('click', event => beginIntro(event.currentTarget, false));
+    document.querySelector('#lnPlainDl')?.addEventListener('click', event => beginIntro(event.currentTarget, true));
   }
 
   const menu = document.querySelector('.menu-toggle');

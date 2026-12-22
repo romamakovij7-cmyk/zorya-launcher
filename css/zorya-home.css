@@ -17,3 +17,31 @@
 @media(max-width:390px){.server-grid{grid-template-columns:1fr}.hero-actions .button{width:100%}.hero-meta{flex-wrap:wrap}.top-download{font-size:9px}.brand{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .catalog-mark{width:38px;height:38px;flex:0 0 38px;border-radius:11px}.catalog-mark img{width:23px;height:23px;object-fit:contain}.mark-m{background:#dfffea}.mark-c{background:#fff0e9}.mark-c img{filter:brightness(0) saturate(100%) invert(46%) sepia(97%) saturate(1167%) hue-rotate(337deg) brightness(96%) contrast(92%)}.mark-t{background:#e8e9ff}
+/* Old-style entry screen that opens into the current homepage. */
+#lnIntro { display: none; }
+html.ln-intro, html.ln-intro body { overflow: hidden; }
+html.ln-intro #lnIntro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: auto;
+  background: #fff;
+  color: #000;
+  font: 16px/1.4 "Times New Roman", Times, serif;
+  -webkit-mask-image: radial-gradient(circle at var(--icx, 50%) var(--icy, 50%), transparent calc(var(--ir, 0px) - 1px), #000 var(--ir, 0px));
+  mask-image: radial-gradient(circle at var(--icx, 50%) var(--icy, 50%), transparent calc(var(--ir, 0px) - 1px), #000 var(--ir, 0px));
+}
+#lnIntro * { all: revert; }
+#lnIntro .ln-plain { max-width: 640px; margin: 0 auto; padding: 24px 20px; }
+#lnIntro .ln-plain h1 { margin: .67em 0; font-size: 2em; }
+#lnIntro .ln-plain p { margin: 1em 0; }
+#lnIntro .ln-plain button { margin-right: 8px; }
+#lnIntro.is-go { animation: ln-flash .5s steps(1) 1; }
+#lnIntro.is-go .ln-plain { animation: ln-shake .5s steps(2) 1; }
+#lnIntro.is-fade { opacity: 0; transition: opacity .35s; }
+@keyframes ln-shake { 0% { transform: translate(0); } 25% { transform: translate(-6px, 2px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-3px, 3px); } 100% { transform: none; } }
+@keyframes ln-flash { 0%, 100% { filter: none; } 30% { filter: invert(1); } 60% { filter: invert(1) hue-rotate(300deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #lnIntro.is-go, #lnIntro.is-go .ln-plain { animation-duration: .01ms; }
+}
