@@ -1,1 +1,66 @@
-<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=launcher.html"></head><body></body></html>
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Zorya Launcher — лаунчер Minecraft зі збірками модів, зручними налаштуваннями та каталогом контенту.">
+  <title>Zorya Launcher — Minecraft по-своєму</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/zorya-home.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Zorya Launcher — на початок"><img src="assets/logo.png" alt="" width="42" height="42"><span>ZORYA<small>LAUNCHER</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню"><span></span><span></span></button>
+    <nav id="main-nav" class="nav" aria-label="Головна навігація">
+      <a href="#launcher">Лаунчер</a><a href="#customize">Можливості</a><a href="#catalog">Каталог</a>
+    </nav>
+    <a class="top-download" href="#download">Завантажити <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap" id="launcher">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> Твій Minecraft. Твої правила.</p>
+        <h1>Грай так,<br>як <em>хочеться</em> тобі.</h1>
+        <p class="hero-lede">Збірки модів, налаштування та улюблені сервери — усе в одному лаунчері. Менше рутини, більше гри.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#download">Завантажити лаунчер <span>↓</span></a><a class="button button-secondary" href="#catalog">Дивитися каталог <span>↗</span></a></div>
+        <div class="hero-meta"><span>Windows 10 / 11</span><b></b><span>Без підписки</span><b></b><span>Українська мова</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-glow"></div>
+        <figure class="app-window"><div class="app-top"><span class="app-brand"><img src="assets/logo.png" alt="" width="21" height="21"> ZORYA LAUNCHER</span><span class="app-dots">•••</span></div><img class="app-shot" src="assets/zorya-shot.webp" alt="Головний екран Zorya Launcher з персонажем Minecraft і збіркою модів" width="1919" height="1031"><div class="app-caption"><span class="status-dot"></span> Твоя гра готова</div></figure>
+        <div class="float-tag tag-one"><span>✦</span> Збірки в один клік</div><div class="float-tag tag-two"><span>⌘</span> Налаштуй під себе</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Підтримувані каталоги"><div class="ticker-inner"><span>ЗБІРКИ Й МОДИ</span><b>MODRINTH</b><i></i><b>CURSEFORGE</b><i></i><b>TECHNIC</b><i></i><b>FABRIC</b><i></i><b>FORGE</b><i></i><b>NEOFORGE</b><i></i><b>ЗБІРКИ Й МОДИ</b><i></i><b>MODRINTH</b><i></i><b>CURSEFORGE</b><i></i></div></section>
+
+    <section class="feature section-wrap" id="catalog">
+      <div class="section-heading"><p class="eyebrow">01 / Каталог</p><h2>Знайди свою<br><em>наступну пригоду.</em></h2><p>Обирай моди, шейдери й готові збірки. Переглядай добірки та відкривай їх у відповідному каталозі.</p></div>
+      <div class="pack-grid">
+        <a class="pack-card pack-large" href="https://modrinth.com/mods" target="_blank" rel="noopener noreferrer"><img src="assets/builds/aestpack.jpg" alt="Minecraft у лісі з шейдерами" loading="lazy"><span class="pack-shade"></span><span class="pack-content"><small>ДОБІРКА · ДЛЯ ДОСЛІДЖЕННЯ</small><strong>Світ, у який<br>хочеться повернутись</strong><span class="pack-link">Переглянути моди <b>↗</b></span></span></a>
+        <a class="pack-card" href="https://www.curseforge.com/minecraft/search?page=1&pageSize=20&sortBy=relevancy" target="_blank" rel="noopener noreferrer"><img src="assets/builds/flowerspack.jpg" alt="Барвистий світ Minecraft" loading="lazy"><span class="pack-shade"></span><span class="pack-content"><small>МОДИ ТА ЗБІРКИ</small><strong>Створи власну історію</strong><span class="pack-link">Відкрити CurseForge <b>↗</b></span></span></a>
+      </div>
+      <div class="catalog-links"><a href="https://modrinth.com/mods" target="_blank" rel="noopener noreferrer"><span class="catalog-mark mark-m"><img src="assets/platforms/modrinth.svg" alt="" width="24" height="24"></span><span><b>Modrinth</b><small>Моди та збірки</small></span><span class="arrow">↗</span></a><a href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener noreferrer"><span class="catalog-mark mark-c"><img src="assets/platforms/curseforge.svg" alt="" width="24" height="24"></span><span><b>CurseForge</b><small>Моди, мапи та текстури</small></span><span class="arrow">↗</span></a><a href="https://www.technicpack.net/modpacks" target="_blank" rel="noopener noreferrer"><span class="catalog-mark mark-t"><img src="assets/platforms/technic.ico" alt="" width="24" height="24"></span><span><b>Technic</b><small>Готові модпаки</small></span><span class="arrow">↗</span></a></div>
+    </section>
+
+    <section class="customize section-wrap" id="customize">
+      <div class="customize-visual"><div class="screen-frame"><img src="assets/zorya-shot.webp" alt="Інтерфейс Zorya Launcher" loading="lazy"><span class="screen-chip">Твій стиль — твій вибір</span></div><div class="color-orb"></div></div>
+      <div class="section-heading"><p class="eyebrow">02 / Налаштування</p><h2>Твій лаунчер.<br><em>Твій настрій.</em></h2><p>Підлаштуй інтерфейс під себе: вибери тему, колір і потрібні розділи. Зміни видно одразу.</p><ul class="check-list"><li><span>✓</span> Теми та акцентні кольори</li><li><span>✓</span> Зручний головний екран</li><li><span>✓</span> Налаштування пам’яті та Java</li></ul><a class="text-link" href="#download">Спробувати Zorya <b>↗</b></a></div>
+    </section>
+
+    <section class="assistant section-wrap" id="assistant"><div class="assistant-card"><div class="assistant-image"><img src="assets/zorya-shot.webp" alt="Головний екран Zorya Launcher" loading="lazy"><span class="image-label">ТВОЯ БІБЛІОТЕКА</span></div><div class="assistant-copy"><p class="eyebrow">03 / Менше налаштувань вручну</p><h2>Збірка готова.<br><em>Час грати.</em></h2><p>Знаходь контент для своєї версії Minecraft і керуй збірками в одному місці. Лаунчер допомагає організувати файли та запуск гри.</p><div class="mini-stats"><div><b>01</b><span>Обери версію</span></div><div><b>02</b><span>Додай моди</span></div><div><b>03</b><span>Запускай гру</span></div></div></div></div></section>
+
+    <section class="trust section-wrap"><div class="trust-intro"><p class="eyebrow">04 / Прозоро</p><h2>Ти знаєш,<br><em>що встановлюєш.</em></h2><p>Перевіряй джерело файлів та код проєкту. Для входу Microsoft пароль обробляє Microsoft.</p><a class="text-link" href="https://github.com/romamakovij7-cmyk/zorya-launcher" target="_blank" rel="noopener noreferrer">Вихідний код на GitHub <b>↗</b></a></div><div class="trust-items"><article><span class="trust-icon">⌘</span><div><h3>Відкритий код</h3><p>Репозиторій проєкту доступний для перегляду.</p></div><b class="trust-arrow">↗</b></article><article><span class="trust-icon">↗</span><div><h3>Офіційні джерела</h3><p>Каталоги модів відкриваються напряму у Modrinth, CurseForge та Technic.</p></div><b class="trust-arrow">↗</b></article><article><span class="trust-icon">◈</span><div><h3>Твій обліковий запис</h3><p>Вхід у Microsoft відбувається через офіційний процес авторизації.</p></div><b class="trust-arrow">↗</b></article></div></section>
+
+    <section class="download section-wrap" id="download"><div class="download-panel"><div class="download-copy"><p class="eyebrow">Почни грати</p><h2>Твоя наступна<br>історія — <em>за кліком.</em></h2><p>Zorya Launcher для Windows 10/11, 64-bit.</p><a class="button button-primary download-button" id="download-button" href="https://github.com/romamakovij7-cmyk/zorya-launcher/releases/latest">Завантажити для Windows <span>↓</span></a><small id="download-note">Відкриється сторінка актуального релізу.</small></div><div class="download-art"><div class="download-ring"></div><img src="assets/logo.png" alt="Логотип Zorya Launcher" width="180" height="180"><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-star star-c">✦</span></div></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><img src="assets/logo.png" alt="" width="38" height="38"><span>ZORYA<small>LAUNCHER</small></span></a><p>Твій Minecraft — твоя пригода.</p><div class="footer-links"><a href="#catalog">Каталог</a><a href="#customize">Можливості</a><a href="https://github.com/romamakovij7-cmyk/zorya-launcher" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><small>© <span id="year"></span> Zorya Launcher</small></footer>
+  <script src="js/zorya-home.js" defer></script>
+</body>
+</html>
